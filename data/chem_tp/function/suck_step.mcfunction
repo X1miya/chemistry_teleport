@@ -23,7 +23,6 @@ execute if entity @e[type=marker,tag=chem_tp_portal] run scoreboard players oper
 execute if entity @e[type=marker,tag=chem_tp_portal] run scoreboard players operation @s chem_tp_dz -= @s chem_tp_pz
 
 # Вычисляем 1/15 часть пути для плавного засасывания
-execute if entity @e[type=marker,tag=chem_tp_portal] run scoreboard objectives add chem_tp_const dummy
 execute if entity @e[type=marker,tag=chem_tp_portal] run scoreboard players set #15 chem_tp_const 15
 execute if entity @e[type=marker,tag=chem_tp_portal] run scoreboard players operation @s chem_tp_dx /= #15 chem_tp_const
 execute if entity @e[type=marker,tag=chem_tp_portal] run scoreboard players operation @s chem_tp_dy /= #15 chem_tp_const

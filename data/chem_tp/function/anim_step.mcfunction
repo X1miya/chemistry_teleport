@@ -199,4 +199,6 @@ execute if score @s chem_tp_tick matches 198 run function chem_tp:frames/frame_1
 execute if score @s chem_tp_tick matches 199 run function chem_tp:frames/frame_199
 execute if score @s chem_tp_tick matches 200 run function chem_tp:frames/frame_200
 scoreboard players add @s chem_tp_tick 1
+scoreboard players add @s chem_tp_life 1
 execute if score @s chem_tp_tick matches 201 run scoreboard players set @s chem_tp_tick 101
+execute if score #max_ticks chem_tp_const matches 1.. if score @s chem_tp_life >= #max_ticks chem_tp_const run function chem_tp:close_portal

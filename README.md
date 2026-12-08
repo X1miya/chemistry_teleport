@@ -44,17 +44,28 @@ This datapack renders a full frame-by-frame vanilla portal VFX animation with sm
    ```mcfunction
    /reload
    ```
-3. Trigger the teleportation animation manually:
+3. Open a portal at your current position and pass the destination coordinates `{x, y, z}`:
    ```mcfunction
-   /function chem_tp:teleport
+   /function chem_tp:teleport {x: 10, y: 64, z: 20}
+   ```
+4. Pull yourself into the active portal to teleport to the destination marker:
+   ```mcfunction
+   /function chem_tp:enter_portal
+   ```
+5. Close the portal manually when finished (or let the 60-second auto-close timeout handle it):
+   ```mcfunction
+   /function chem_tp:close_portal
    ```
 
 ---
 
 ### ⚙️ Customization
 
-Edit the destination teleport coordinates inside:
-`data/chem_tp/function/teleport.mcfunction` or `data/chem_tp/function/suck_finish.mcfunction`.
+- **Destination coordinates** are passed directly via macro arguments in `/function chem_tp:teleport {x: <X>, y: <Y>, z: <Z>}` (which spawns the `chem_tp_dest` marker).
+- **Auto-close timeout** defaults to `1200` ticks (60 seconds) to prevent unnecessary particle load if a portal is left open. Adjust it or set `0` to disable:
+  ```mcfunction
+  /scoreboard players set #max_ticks chem_tp_const 0
+  ```
 
 ---
 
